@@ -1,0 +1,183 @@
+{
+    "info": {
+        "name": "My List API",
+        "description": "API collection for testing the My List feature",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "variable": [
+        {
+            "key": "baseUrl",
+            "value": "http://localhost:3000"
+        },
+        {
+            "key": "userId",
+            "value": "user-1"
+        }
+    ],
+    "item": [
+        {
+            "name": "Health Check",
+            "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                    "raw": "{{baseUrl}}/api/health",
+                    "host": [
+                        "{{baseUrl}}"
+                    ],
+                    "path": [
+                        "api",
+                        "health"
+                    ]
+                }
+            }
+        },
+        {
+            "name": "Add Movie to List",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    },
+                    {
+                        "key": "x-user-id",
+                        "value": "{{userId}}"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"contentId\": \"movie-1\",\n  \"contentType\": \"movie\"\n}"
+                },
+                "url": {
+                    "raw": "{{baseUrl}}/api/list",
+                    "host": [
+                        "{{baseUrl}}"
+                    ],
+                    "path": [
+                        "api",
+                        "list"
+                    ]
+                }
+            }
+        },
+        {
+            "name": "Add TV Show to List",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    },
+                    {
+                        "key": "x-user-id",
+                        "value": "{{userId}}"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"contentId\": \"tvshow-1\",\n  \"contentType\": \"tvshow\"\n}"
+                },
+                "url": {
+                    "raw": "{{baseUrl}}/api/list",
+                    "host": [
+                        "{{baseUrl}}"
+                    ],
+                    "path": [
+                        "api",
+                        "list"
+                    ]
+                }
+            }
+        },
+        {
+            "name": "Get My List (Page 1)",
+            "request": {
+                "method": "GET",
+                "header": [
+                    {
+                        "key": "x-user-id",
+                        "value": "{{userId}}"
+                    }
+                ],
+                "url": {
+                    "raw": "{{baseUrl}}/api/list?page=1&limit=10",
+                    "host": [
+                        "{{baseUrl}}"
+                    ],
+                    "path": [
+                        "api",
+                        "list"
+                    ],
+                    "query": [
+                        {
+                            "key": "page",
+                            "value": "1"
+                        },
+                        {
+                            "key": "limit",
+                            "value": "10"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "name": "Get My List (Page 2)",
+            "request": {
+                "method": "GET",
+                "header": [
+                    {
+                        "key": "x-user-id",
+                        "value": "{{userId}}"
+                    }
+                ],
+                "url": {
+                    "raw": "{{baseUrl}}/api/list?page=2&limit=10",
+                    "host": [
+                        "{{baseUrl}}"
+                    ],
+                    "path": [
+                        "api",
+                        "list"
+                    ],
+                    "query": [
+                        {
+                            "key": "page",
+                            "value": "2"
+                        },
+                        {
+                            "key": "limit",
+                            "value": "10"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "name": "Remove from List",
+            "request": {
+                "method": "DELETE",
+                "header": [
+                    {
+                        "key": "x-user-id",
+                        "value": "{{userId}}"
+                    }
+                ],
+                "url": {
+                    "raw": "{{baseUrl}}/api/list/movie-1",
+                    "host": [
+                        "{{baseUrl}}"
+                    ],
+                    "path": [
+                        "api",
+                        "list",
+                        "movie-1"
+                    ]
+                }
+            }
+        }
+    ]
+}
